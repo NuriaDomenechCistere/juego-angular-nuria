@@ -1,0 +1,71 @@
+<div class="formulario-centrado">
+<div class="formulario">
+  <h2>
+    Rellena el formulario para jugar
+  </h2>
+  <div class="grupo-campo">
+    <label>Nombre</label>
+    <div class="fila-input">
+      <input type="text" [(ngModel)]="nombreJugador" [disabled]="bloqueado" (blur)="nombreValido()"
+        class="campo-texto" />
+      <span class="icono">
+        <span *ngIf="nombreJugador !== '' && errorNombre === ''">✅</span>
+        <span *ngIf="errorNombre !== ''">❌</span>
+      </span>
+    </div>
+    <div *ngIf="errorNombre" class="mensaje-error">
+      {{ errorNombre }}
+    </div>
+  </div>
+
+  <div class="grupo-campo">
+    <label>Apellido</label>
+    <div class="fila-input">
+      <input type="text" [(ngModel)]="apellidoJugador" [disabled]="bloqueado" (blur)="apellidoValido()"
+         class="campo-texto" />
+      <span class="icono">
+        <span *ngIf="apellidoJugador !== '' && errorApellido === ''">✅</span>
+        <span *ngIf="errorApellido !== ''">❌</span>
+      </span>
+    </div>
+    <div *ngIf="errorApellido" class="mensaje-error">
+      {{ errorApellido }}
+    </div>
+  </div>
+
+  <div class="grupo-campo">
+    <label>Rango Máximo (mínimo 4)</label>
+    <div class="fila-input">
+      <input type="number" [(ngModel)]="rangoMax" [disabled]="bloqueado" (blur)="rangoValido()"
+        class="campo-texto" />
+      <span class="icono">
+        <span *ngIf="+rangoMax >= 4 && errorRango === ''">✅</span>
+        <span *ngIf="errorRango !== ''">❌</span>
+      </span>
+    </div>
+    <div *ngIf="errorRango" class="mensaje-error">
+      {{ errorRango }}
+    </div>
+
+  </div>
+
+  <div class="grupo-campo">
+    <label>Número de Intentos</label>
+    <div class="fila-input">
+      <input type="number" [(ngModel)]="intentos" [disabled]="bloqueado" (blur)="intentosValidos()" 
+        class="campo-texto" />
+      <span class="icono">
+        <span *ngIf="+intentos >= 1 && errorIntentos === ''">✅</span>
+        <span *ngIf="errorIntentos !== ''">❌</span>
+      </span>
+    </div>
+    <div *ngIf="errorIntentos" class="mensaje-error">
+      {{ errorIntentos }}
+    </div>
+  </div>
+
+  <button (click)="recogerDatos()" [disabled]="!formularioCompleto() || bloqueado" class="boton-enviar">
+    Recoger Datos e Iniciar Juego
+  </button>
+</div>
+</div>

@@ -1,0 +1,77 @@
+.formulario-centrado{
+  display: flex;
+}
+.formulario {
+  background: white;
+  border-radius: 2rem;
+  padding: 2rem;
+  margin: 0 auto 2rem;
+  width: 50%;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.grupo-campo {
+  margin-bottom: 1.5rem;
+}
+
+label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.fila-input {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.campo-texto {
+  flex: 1;
+  padding: 0.75rem;
+  border: 2px solid grey;
+  border-radius: 1rem;
+  font-size: 1rem;
+}
+
+.campo-texto:disabled {
+  background-color: white;
+  cursor: not-allowed;
+}
+
+.icono {
+  font-size: 1.2rem;
+  min-width: 30px;
+}
+
+.mensaje-error {
+  color: red;
+  font-size: 1rem;
+  margin-top: 0.5rem;
+}
+
+.boton-enviar {
+  width: 100%;
+  padding: 1rem;
+  background: skyblue;
+  color: white;
+  border-radius: 2rem;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+
+.boton-enviar:hover:not(:disabled) {
+  background-color: aquamarine;
+}
+
+.boton-enviar:disabled {
+  background: grey;
+  cursor: not-allowed;
+  opacity: 0.5;
+}

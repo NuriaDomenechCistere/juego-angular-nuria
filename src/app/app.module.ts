@@ -1,18 +1,24 @@
+// src/app/app.module.ts
+
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { FormsModule } from '@angular/forms'; // Para ngModel
 
-import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
+import { FormularioComponent } from './formulario/formulario.component';
+import { JuegoComponent } from './juego/juego.component';
 
 @NgModule({
   declarations: [
-    AppComponent
+    AppComponent,
+    FormularioComponent,
+    JuegoComponent
   ],
   imports: [
-    BrowserModule,
-    AppRoutingModule
+    BrowserModule,   // Incluye CommonModule
+    FormsModule      // Necesario para [(ngModel)]
   ],
   providers: [],
   bootstrap: [AppComponent]
 })
-export class AppModule { }
+export class AppModule {}

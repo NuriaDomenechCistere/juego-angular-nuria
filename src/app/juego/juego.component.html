@@ -1,0 +1,42 @@
+<div class="tarjeta-juego">
+  <h2 class="bienvenida">
+    Ongi Etorri {{nombre}} {{apellido}}
+  </h2>
+
+  <div class="panel-info">
+    <p class="instrucciones">
+      Adivina el número entre <strong>0</strong> y <strong>{{rangoMaximo - 1}}</strong>
+    </p>
+    <p class="contador-intentos">
+     Te quedan: <strong>{{intentosQueQuedan}}</strong> intentos
+    </p>
+  </div>
+
+  <!-- Zona de juego -->
+  <div *ngIf="!juegoTerminado" class="zona-juego">
+    <div class="grupo-campo">
+      <label>Introduce un número</label>
+      <input
+        type="number"
+        [(ngModel)]="numeroDelUsuario"
+        (keyup.enter)="comprobarNumero()"
+        class="campo-texto"
+      />
+    </div>
+
+    <button (click)="comprobarNumero()" class="boton-verde">
+      Enviar
+    </button>
+  </div>
+
+  <!-- Mensaje resultado -->
+  <div *ngIf="mensajeResultado" 
+       class="mensaje"
+       [class.ganado]="haGanado"
+       [class.perdido]="juegoTerminado && !haGanado"
+       [class.pista]="!juegoTerminado">
+    {{mensajeResultado}}
+  </div>
+
+  
+</div>
